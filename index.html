@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>舊日足跡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', 'Heiti TC', sans-serif;
+            background: radial-gradient(circle at center, #B5A642 0%, #A8983A 30%, #9C8C34 70%, #8F802A 100%);
+            color: #3a3520;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            background-attachment: fixed;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+        
+        h1 {
+            font-size: 5rem;
+            margin-bottom: 15px;
+            font-weight: 900;
+            color: #FFFBDB;
+            letter-spacing: 4px;
+            padding: 20px 50px;
+            display: inline-block;
+            text-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.8),
+                0 0 20px rgba(255, 215, 0, 0.6),
+                0 0 30px rgba(255, 215, 0, 0.4),
+                0 0 40px rgba(255, 215, 0, 0.2);
+            animation: glow 2s infinite alternate, bounce 3s infinite;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #C5B44A, #A8983A);
+            box-shadow: 
+                0 10px 30px rgba(100, 90, 30, 0.6),
+                0 0 0 5px rgba(200, 190, 100, 0.3),
+                0 0 0 10px rgba(180, 170, 80, 0.2),
+                inset 0 2px 10px rgba(255, 255, 255, 极0.4),
+                inset 0 -2px 10px rgba(80, 70, 20, 0.4);
+            transform: perspective(500px) rotateX(5deg);
+            border: 2px solid #FFD700;
+        }
+        
+        @keyframes glow {
+            0%, 100% { 
+                text-shadow: 
+                    0 0 10px rgba(255, 215, 0, 0.8),
+                    0 0 20px rgba(255, 215, 0, 0.6),
+                    0 0 30px rgba(255, 215, 0, 0.4),
+                    0 0 40px rgba(255, 215, 0, 0.2);
+            }
+            50% { 
+                text-shadow: 
+                    0 极0 15px rgba(255, 230, 50, 0.9),
+                    0 0 25px rgba(255, 230, 50, 0.7),
+                    0 0 35px rgba(255, 230, 50, 0.5),
+                    极0 0 45px rgba(255, 230, 50, 0.3);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: perspective(500px) rotateX(5deg) translateY(0) scale(极1); }
+            50% { transform: perspective(500px) rotateX(5deg) translateY(-10px) scale(1.05); }
+        }
+        
+        .slideshow-container {
+            position: relative;
+            max-width: 950px;
+            width: 100%;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 
+                0 25px 60px rgba(70, 60, 20, 0.7),
+                0 0 0 8px rgba(180, 170, 80, 0.4),
+                0 0 极0 12px rgba(160, 150, 60, 0.3);
+            background: linear-gradient(145deg, #A8983极A, #8F802A);
+            padding: 25px;
+            z-index: 5;
+            border: 3px solid #D6C86A;
+            transform: perspective(1000px) rotateX(2deg);
+        }
+        
+        .slide-wrapper {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 75%; /* 4:3 比例 */
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 
+                0 0 0 12px rgba(200, 190, 100, 0.5),
+                0 10px 40px rgba(50, 40, 10, 0.6),
+                inset 0 0 25px rgba(255, 245, 180, 0.5),
+                inset 0 0 40px rgba(220, 210, 120, 0.3);
+            background: linear-gradient(145deg, #B5A642, #9C8C34);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            border: 2px solid #FFD700;
+        }
+        
+        .mySlides {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity var(--transition-time, 2.5s) ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mySlides.active {
+            opacity: 1;
+            z-index: 2;
+        }
+        
+        .mySlides img {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+            filter: sepia(40%) hue-rotate(-5deg) contrast(110%) brightness(95%) saturate(110%);
+            transition: transform 0.8s ease, filter 0.8s ease;
+            box-shadow: none;
+            border: none;
+        }
+        
+        .mySlides img:hover {
+            transform: scale(1.03) rotate(0.5deg);
+            filter: sepia(30%) hue-rotate(-3deg) contrast(115%) brightness(100%) saturate(120%);
+        }
+        
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 70px;
+            height: 70px;
+            background: rgba(156, 140, 52, 0.3);
+            color: #FFFBDB;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+            border: none;
+            text-shadow: 0 0 10px rgba(80, 70, 20, 0.8);
+            box-shadow: 0 0 15px rgba(100, 90, 30, 0.4);
+        }
+        
+        .prev:hover, .next:hover {
+            background: rgba(143, 128, 42, 0.5);
+            transform: translateY(-50%) scale(1.15);
+            box-shadow: 0 0 20px rgba(120, 110, 40, 0.6);
+        }
+        
+        .prev {
+            left: 35px;
+        }
+        
+        .next {
+            right: 35px;
+        }
+        
+        .page-indicator {
+            text-align: center;
+            padding: 25px 0;
+            font-size: 1.2rem;
+            color: #FFFBDB;
+            text-shadow: 0 2px 5px rgba(80, 70, 20, 0.7);
+            font-weight: bold;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            color: #FFFBDB;
+            text-shadow: 0 2px 5px rgba(80, 70, 20, 0.7);
+            padding: 15px 30px;
+        }
+        
+        .vintage-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(200, 190, 100, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(180, 170, 80, 0.15) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .music-note {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            color: #FFD700;
+            opacity: 0.8;
+            animation: pulse 2s infinite;
+            z-index: 100;
+            filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.7));
+        }
+        
+        .play-button {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            padding: 10px 20px;
+            background: linear-gradient(145deg, #9C8C34, #8F802A);
+            color: #FFFBDB;
+            border: 2px solid #D6C86A;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 0 10px rgba(100, 90, 30, 0.5);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 1000px) {
+            .slideshow-container {
+                max-width: 90%;
+            }
+            
+            h1 {
+                font-size: 4rem;
+            }
+            
+            .prev, .next {
+                width: 60px;
+                height: 60px;
+                font-size: 28px;
+            }
+        }
+        
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 3rem;
+                padding: 15px 30px;
+            }
+            
+            .prev, .next {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+            }
+            
+            .slide-wrapper {
+                padding-bottom: 75%; /* 保持4:3比例 */
+            }
+            
+            .page-indicator {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+                padding: 12px 25px;
+            }
+            
+            .prev, .next {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            
+            .slideshow-container {
+                padding: 15px;
+            }
+            
+            .page-indicator {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="vintage-overlay"></div>
+    
+    <div class="header">
+        <h1>舊日足跡</h1>
+    </div>
+    
+    <div class="slideshow-container">
+        <div class="slide-wrapper">
+            <!-- 幻灯片将由JavaScript动态生成 -->
+        </div>
+        
+        <a class="prev" onclick="plusSlides(-1)">❮</a>
+        <a class极="next" onclick="plusSlides(1)">❯</a>
+    </div>
+    
+    <div class="page-indicator" id="pageIndicator">
+        1 / 30
+    </div>
+    
+    <div class="footer">
+        <p>時光記憶 · 永存心間</p>
+    </div>
+
+    <div class="music-note">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#FFD700">
+            <path d="M12 3极v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 极4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+    </div>
+
+    <div class="play-button" id="playButton">播放音樂</div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://dl.dropboxusercontent.com/scl/fi/ryunyco7xxtpqh9dy5h6t/youtube_-Spirited-Away-_-One-Summer-s-Day-Flute-Cover-Instrumental-Backing.mp4?rlkey=4ulsn2yqy5gh2x7tsluzeduja&st=nxzoqvvk" type="audio/mp4">
+        您的浏览器不支持音频元素。
+    </audio>
+
+    <script>
+        // 转换Dropbox链接为直接图片链接
+        function convertDropboxLink(link) {
+            return link.replace('www.dropbox.com', 'dl.dropboxusercontent.com').replace('&dl=0', '');
+        }
+
+        // 清理URL中的乱码字符
+        function cleanUrl(url) {
+            return url.replace(/极/g, '');
+        }
+
+        // 图片数组 - 使用提供的Dropbox链接
+        let imageLinks = [
+            {
+                url: 'https://www.dropbox.com/scl/fi/0km1nt9w8z27qk2be8y2v/WhatsApp-Image-2025-09-05-at-18.44.58.jpeg?rlkey=9f9g29vhbshea2ut8ifuiu5tt&st=7cfpdfcc&dl=0',
+                displayTime: 8000,
+                transitionTime: 2500
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/30u5o3z9jk36v9d5y9ips/WhatsApp-Image-2025-09-05-at-18.45.21.jpeg?rlkey=e4m05385845cp5roajejseqpd&st=l2ikmdvm&dl=0',
+                displayTime: 6000,
+                transitionTime: 2000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/xt5irx4qch7jijuwmdnkx/WhatsApp-Image-2025-09-05-at-18.45.10.jpeg?rlkey=h9fszyqy563e7lumhyywzck68&st=huphlvqv&dl=0',
+                displayTime: 7000,
+                transitionTime: 1500
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/mpoi9cdwb6b0t9ma7laak/WhatsApp-Image-2025-09-05-at-极18.43.54.jpeg?rlkey=6cbv77s35ue4wq6otlqn7l4ws&st=arxs6lyu&dl=0',
+                displayTime: 9000,
+                transitionTime: 3000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/tw61uv54vzwwpeyppnvr9/WhatsApp-Image-2025-09-05-at-18.43.09.jpeg?rlkey=vyx79x2gyppituv7oklal2u0n&st=v1f6r3vb&dl=0',
+                displayTime: 5000,
+                transitionTime: 1000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/q55gnzpverboea76cgnq3/WhatsApp-Image-2025-09-05-at-18.41.10.jpeg?rlkey=32hn43x3q1vzn7g74i2om1q0f&st=6aof96v0&dl=0',
+                displayTime: 10000,
+                transitionTime: 3500
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/y017rp54g8xp8v7of极c45o/WhatsApp-Image-2025-09-05-at-18.44.10.jpeg?rlkey=wz59clqqdxo4lpyl4s59vzk84&st=kjd6cjdt&dl=0',
+                displayTime: 7500,
+                transitionTime: 2500
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/xbp9kmmkgohzgfr05veyu/WhatsApp-Image-2025-09-05-at-18.48.52.jpeg?rlkey=6gocj5vt4r50sliw99ir51jgg&st=k0sj3y2a&dl=0',
+                displayTime: 8500,
+                transitionTime: 2000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/v40poeq9mxfiwaucye1ms/WhatsApp-Image-2025-09-05-at-18.49.49.jpeg?rlkey=zut5j1jksh5mecdzppj7dw4uv&st=u9bwx5gz&dl=0',
+                displayTime: 6500,
+                transitionTime: 1500
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/rdaos90aauedg0w6rkjdf/WhatsApp-Image-2025-09-05-at-18.43.23.jpeg?rlkey=fvu4shlcqxzl1usvo9k1ht7dk&st=qnpxm1b0&dl=0',
+                displayTime: 9500,
+                transitionTime: 3000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/vp1y19g6sex1pcjb9t7ic/WhatsApp-Image-2025-09-05-at-18.44.42.jpeg?rlkey=xndz39q99ve8hckwvtr72pwyo&st=5kkjulkw&dl=0',
+                displayTime: 5500,
+                transitionTime: 1000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/kb0ei2rqbs7189du6ae05/WhatsApp-Image-2025-09-05-at-18.42.42.jpeg?rlkey=ow2poqiw极qdn8kg6nth9x7vpbw&st=6u9p6ycy&dl=0',
+                displayTime: 11000,
+                transitionTime: 4000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/b4576pci7极b09jval0edat/WhatsApp-Image-2025-09-05-at-18.45.58.jpeg?rlkey=80hh6gwtis6qfmcn891put33c&st=ihyuvp3x&dl=0',
+                displayTime: 7000,
+                transitionTime: 2500
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/63z6q4158x4cxck2xcx7r极/WhatsApp-极Image-2025-09-05-at-18.42.20.jpeg?rlkey=2ivgdn8y1hsct84rjzna9f5mt&st=mf5zx8ai&dl=0',
+                displayTime: 8000,
+                transitionTime: 2000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/jqwn0ks2jywwvcymuzn02/WhatsApp-Image-2025-09-05-at-18.44.28.jpeg?rlkey=pss5f1enq0hw3yrdzy7bc3u9c&st=bw1wveef&dl=0',
+                displayTime: 6000,
+                transitionTime: 1500
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/e4dh6biveajhim987j04z/WhatsApp-Image-2025-09-05-at-18.41.30.jpeg?rlkey=cqcckfy8rrbq7i6kkbm4td4n7&st=l90hganc&dl=0',
+                displayTime: 9000,
+                transitionTime: 3000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/aiy1dhb458okj5w0cm57e/WhatsApp-Image-2025-09-05-at-18.45.36.jpeg?rlkey=ehmrvphnno81d6z99rwxvu3na&st=87j2sbaz&dl=0',
+                displayTime: 5000,
+                transitionTime: 1000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/ze4tz4yqji582exnnhj0k/WhatsApp-Image-2025-09-05-at-18.46.17-1.jpeg?rlkey=6b8rkkejhz1ldjzpw4ya5tkql&st=21qq4kfp&dl=0',
+                displayTime: 10000,
+                transitionTime: 3500
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/rft3b6tm97scf96nn43cm/WhatsApp-Image-2025-09-05-at-18.46.28.jpeg?rlkey=8zx3极fkh3vkw40g68ewun7bitz&st=pu7ui21g&dl=0',
+                displayTime: 7500,
+                transitionTime: 2500
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/sa9rowqvz1gmw2cad0dqc/WhatsApp-Image-2025-09-05-at-18.39.24.jpeg?rlkey=720f7yak0gkwl458bl4vbqkam&st=6x极16qztm&dl=0',
+                displayTime: 8500,
+                transitionTime: 2000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/czdk91e5wnhz72f7a7hmk/WhatsApp-Image-2025-09-05-at-18.39.40.jpeg?rlkey=3ec4tqk8xyhra298owlqki24极u&st=20evuxd4&dl=0',
+                displayTime: 6500,
+                transitionTime: 1500
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/nqrzs9kdb9iwa3056wuhh/WhatsApp-Image-2025-09-05-at-18.49.29.jpeg?rlkey=zm6jifrcum86b2anmazhkcse4&st=vhvn7zbd&dl=0',
+                displayTime: 9500,
+                transitionTime: 3000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/ff84n55syywxxor2pf6kk/WhatsApp-Image-2025-09-05-at-18.48.35.jpeg?rlkey=pjvno9i2cf3bpxgvh9u0fogz1&st=7i8p7tl8&dl=0',
+                displayTime: 5500,
+                transitionTime: 1000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/ljmgkxn9yiakhbn16i68h/WhatsApp-Image-2025-09-05-at-18.50.01.jpeg?rlkey=t1u9x6ijs7gdsw9pit0g极x9ngz&st=v7a27chc&dl=0',
+                displayTime: 11000,
+                transitionTime: 4000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/kdkddph8j极qcljzpb9rj9w/WhatsApp-Image-2025-09-05-at-18.49极.16.jpeg?rlkey=hma2uh1q6dywirbelbqii5u8q&st=sa0nvvx5&dl=极0',
+                displayTime: 7000,
+                transitionTime: 2500
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/kshng极z58rus2n6ypstb11/WhatsApp-Image-2025-09-05-at-18.49.00.jpeg?rlkey=mwey6yzapdzbofieztwjydkze&st=zmds0n82&dl=0',
+                displayTime: 8000,
+                transitionTime: 2000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/56y5228rgrd4xgq64v7pv/WhatsApp-Image-2025-09-06-at-15.32.37.jpeg?rlkey=q9c1b12zjav82875a2wa1w3vq&st=9e6pmiql&dl=0',
+                displayTime: 6000,
+                transitionTime: 1500
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/42ymw25b8e2heauruf5h6/WhatsApp-Image-2025-09-06-at-15.32.极37-2.jpeg?rlkey=tvmipmd2ufpp6jispuk5gpp0w&st=aeci0l0y&dl=0',
+                displayTime: 9000,
+                transitionTime: 3000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/dy7lcfr9j8fjuta58vpy0/WhatsApp-Image-2025-09-06-at-15.32.37-1.jpeg?rlkey=zo7izhqgyyf88z81sm23acd1j&st=rl0p7nkn&dl=0',
+                displayTime: 5000,
+                transitionTime: 1000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/vy87q2ygaf2n2n7jyz2g5/WhatsApp-Image-2025-09-06-at-15.44.24.jpeg?rlkey=d3zzf1nd3z8syze50c834ks55&st=rx6r3qhk&dl=0',
+                displayTime: 10000,
+                transitionTime: 3500
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/to7icy7ndfi4fr极rhm1jo9/WhatsApp-Image-2025-09-06-at-17.34.59.jpeg?rlkey=jp1nfrklc4ljo7xxurw100se5&st=4le663td&dl=0',
+                displayTime: 8500,
+                transitionTime: 2000
+            },
+            {
+                url: 'https://www.dropbox.com/scl/fi/9zrxd5qtaw3d7qfv51dgy/WhatsApp-Image-2025-09-06-at-19.12.49.jpeg?rlkey=wrmk4l14miqrfyyruz3e1o4q4&st=2o4wntzk&dl=0',
+                displayTime极: 6500,
+                transitionTime: 1500
+            }
+        ];
+
+        // 添加指定的照片作为最后一张
+        const lastImage = {
+            url: 'https://www.dropbox.com/scl/fi/rc2yucaq0rv8zz868vpy8/WhatsApp-Image-2025-09-06-at-15.47.29.jpeg?rlkey=sbajmk6g34le3drah48ckrdfy&st=mt1il8a1&dl=0',
+            displayTime: 8000,
+            transitionTime: 2500
+        };
+        
+        // 确保指定的照片在数组最后
+        imageLinks = imageLinks.filter(img => img.url !== lastImage.url);
+        imageLinks.push(lastImage);
+
+        // 初始化变量
+        let slideIndex = 0;
+        let slideTimeout;
+        const playButton = document.getElementById('playButton');
+        const bgMusic = document.getElementById("bgMusic");
+        const pageIndicator = document.getElementById('pageIndicator');
+        
+        // 创建幻灯片元素
+        const slideWrapper = document.querySelector('.slide-wrapper');
+        
+        // 清空现有的幻灯片
+        slideWrapper.innerHTML = '';
+        
+        // 生成幻灯片
+        imageLinks.forEach((image, index) => {
+            // 创建幻灯片
+            const slide = document.createElement('div');
+            slide.className = 'mySlides';
+            slide.style.setProperty('--transition-time', `${image.transitionTime}ms`);
+            
+            // 创建图片元素并设置加载错误处理
+            const img = document.createElement('img');
+            img.src = convertDropboxLink(cleanUrl(image.url));
+            img.alt = `旅行照片 ${index + 1}`;
+            img.onerror = function() {
+                console.error(`图片加载失败: ${image.url}`);
+                this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Im极h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIiBmaWxsPSIjOTk5Ij7lm77moIfkuI3mmK/lkI7kuIDkuKrnvJbovpHlpLQ8L3RleHQ+PC9zdmc+';
+            };
+            
+            slide.appendChild(img);
+            slideWrapper.appendChild(slide);
+        });
+
+        // 显示第一张幻灯片
+        showSlides(slideIndex);
+        
+        // 幻灯片控制函数
+        function plusSlides(n) {
+            clearTimeout(slideTimeout);
+            showSlides(slideIndex += n);
+        }
+        
+        function currentSlide(n) {
+            clearTimeout(slideTimeout);
+            showSlides(slideIndex = n);
+        }
+        
+        function showSlides(n) {
+            const slides = document.getElementsByClassName("mySlides");
+            
+            if (n >= slides.length) slideIndex = 0;
+            if (n < 0) slideIndex = slides.length - 1;
+            
+            // 隐藏所有幻灯片
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].className = "mySlides";
+            }
+            
+            // 显示当前幻灯片
+            slides[slideIndex].className = "mySlides active";
+            
+            // 更新页码显示
+            pageIndicator.textContent = `${slideIndex + 1} / ${slides.length}`;
+            
+            // 设置下一张幻灯片的定时器，使用当前图片的显示时间
+            slideTimeout = setTimeout(() => {
+                plusSlides(1);
+            }, imageLinks[slideIndex].displayTime);
+        }
+        
+        // 音乐控制
+        function playMusic() {
+            bgMusic.volume = 0.08; // 设置音量为8%
+            
+            // 尝试播放音乐
+            const playPromise = bgMusic.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    // 自动播放成功
+                    playButton.style.display = 'none';
+                }).catch(error => {
+                    // 自动播放失败，显示播放按钮
+                    console.log("自动播放被阻止，需要用户交互");
+                    playButton.style.display = 'block';
+                });
+            }
+        }
+        
+        // 页面加载后设置音乐
+        document.addEventListener('DOMContentLoaded', function() {
+            // 尝试自动播放音乐
+            playMusic();
+            
+            // 添加用户交互事件处理
+            document.addEventListener('click', function() {
+                playMusic();
+            }, { once: true });
+        });
+        
+        // 播放按钮点击事件
+        playButton.addEventListener('click', playMusic);
+        
+        // 页面离开时暂停音乐
+        window.addEventListener('beforeunload', function() {
+            bgMusic.pause();
+        });
+        
+        // 暂停/播放当用户与幻灯片交互时
+        slideWrapper.addEventListener('mouseenter', () => {
+            clearTimeout(slideTimeout);
+        });
+        
+        slideWrapper.addEventListener('mouseleave', () => {
+            slideTimeout = setTimeout(() => {
+                plusSlides(1);
+            }, imageLinks[slideIndex].displayTime);
+        });
+    </script>
+</body>
+</html>
